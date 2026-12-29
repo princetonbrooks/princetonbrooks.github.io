@@ -103,6 +103,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
   <title>Say hello | Princeton Brooks</title>
+<script data-goatcounter="https://princetonbrooks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var map=[
+    ['Princeton_Brooks_Resume.pdf','click-resume'],
+    ['linkedin.com/in/princetonbrooks','click-linkedin'],
+    ['github.com/princetonbrooks/job-posting-grader','click-grader-repo'],
+    ['github.com/princetonbrooks','click-github'],
+    ['contact.html','click-contact-page'],
+    ['projects.html','click-projects-page'],
+    ['how-i-work.html','click-how-i-work-page']
+  ];
+  function find(e){
+    var p=e.composedPath?e.composedPath():[],i,n;
+    for(i=0;i<p.length;i++){n=p[i];if(n&&n.tagName==='A'&&n.getAttribute&&n.getAttribute('href'))return n;}
+    n=e.target;
+    while(n&&n!==document){if(n.tagName==='A'&&n.getAttribute('href'))return n;n=n.parentNode;}
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    try{
+      var a=find(e);if(!a)return;
+      var h=a.getAttribute('href'),i;
+      for(i=0;i<map.length;i++){
+        if(h.indexOf(map[i][0])!==-1){
+          if(window.goatcounter&&window.goatcounter.count){
+            window.goatcounter.count({path:map[i][1],title:'from '+location.pathname,event:true});
+          }
+          return;
+        }
+      }
+    }catch(err){}
+  },true);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Get in touch with Princeton Brooks, product manager in Austin, TX, through LinkedIn or GitHub.">
 <meta property="og:type" content="website">
